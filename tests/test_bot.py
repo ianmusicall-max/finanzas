@@ -441,6 +441,26 @@ class Formularios(Base):
         self.assertEqual((f["Tipo"], f["Categoría"], f["Medio de pago"], f["Moneda"], f["Fecha"][5:]),
                          ("Ingreso", "Facebook", "PayPal", "USD", "09-15"))
 
+    def test_boton_otra_fecha_pide_escribirla(self):
+        self.di("/gasto")
+        t = self.toca("Otra fecha")
+        self.assertIn("Escribe la fecha", t)
+        t = self.di("15/09/2025")                # con año: no asume el actual
+        self.assertIn("¿De qué cuenta sale?", t)
+        self.toca("Interbank")
+        self.toca("Débito")
+        for b in ("Supermercado", "PEN", "Omitir"):
+            self.toca(b)
+        self.di("80")
+        self.toca("Guardar")
+        self.assertEqual(self.movs[0]["Fecha"], "2025-09-15")
+
+    def test_otra_fecha_sigue_aceptando_un_boton_si_te_arrepientes(self):
+        self.di("/gasto")
+        self.toca("Otra fecha")
+        t = self.toca("Ayer")                     # el boton de "otra fecha" no tapa los demas
+        self.assertIn("¿De qué cuenta sale?", t)
+
     def test_ahorro_a_una_meta(self):
         self.di("/meta Fondo de emergencia 20000")
         self.di("/ahorro")

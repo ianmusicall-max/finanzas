@@ -53,6 +53,10 @@ pregunta y quedaba en pantalla muda, como trabada. Un formulario a medio llenar 
 con T-Bank, T-Bank queda arriba). Las monedas son PEN, RUB, USD y EUR; todo se suma en soles con el tipo de
 cambio de `/tc`.
 
+En la pregunta de la fecha, además de **Hoy**, **Ayer** y **Anteayer** hay un botón **📅 Otra fecha** para anotar
+algo de cualquier día pasado (un gasto que olvidaste cargar, por ejemplo): lo toca y el bot pide que la escribas
+(`15/09` o `15/09/2025`, con año si no fue este). También se puede escribir la fecha directo, sin tocar el botón.
+
 En el gasto, **la primera pregunta es de qué cuenta sale la plata** (*🏦 ¿De qué cuenta sale?*: Interbank, BCP,
 Yape, Plin, Falabella, Efectivo…). Antes había antes otra pregunta, *«🗂 ¿A qué cuenta va?»* con Gastos / Salud /
 Inversión / Educación, heredada del Google Form de 2025. Se quitó el 09/10/2026: en una app de finanzas
