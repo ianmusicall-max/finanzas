@@ -225,6 +225,15 @@ class Formularios:
             lista.insert(0, ultimo)
         return lista
 
+    def _botones_fecha(self, extra: Optional[tuple] = None) -> list:
+        d = hoy()
+        filas = [[(t("Hoy %s") % d.strftime("%d/%m"), "f:fecha:0"), (t("Ayer"), "f:fecha:1"),
+                 (t("Anteayer"), "f:fecha:2")]]
+        if extra:
+            filas.append([extra])
+        filas.append(CANCELAR)
+        return filas
+
     def _preguntar(self, chat) -> list:
         paso = self._paso(chat)
         if paso is None:
@@ -237,11 +246,8 @@ class Formularios:
             por_fila = 4 if paso in ("moneda", "cuotas") else 3 if paso in ("medio", "medio_in") else 2
             return [{"texto": pregunta, "botones": _botones(pares, por_fila) + [CANCELAR]}]
         if clase == "fecha":
-            d = hoy()
-            return [{"texto": pregunta + t("\n<i>O escribe la fecha: 15/09</i>"), "botones": [
-                [(t("Hoy %s") % d.strftime("%d/%m"), "f:fecha:0"), (t("Ayer"), "f:fecha:1"),
-                 (t("Anteayer"), "f:fecha:2")],
-                CANCELAR]}]
+            return [{"texto": pregunta + t("\n<i>O escribe la fecha: 15/09</i>"),
+                     "botones": self._botones_fecha((t("📅 Otra fecha"), "f:fecha:otra"))}]
         if clase == "texto":
             return [{"texto": pregunta, "botones": [[(t("Omitir"), "f:descripcion:-")], CANCELAR]}]
         return [{"texto": pregunta, "botones": [CANCELAR]}]
@@ -279,6 +285,9 @@ class Formularios:
             return [{"texto": t("Ese botón era de una pregunta anterior.")}] + self._preguntar(chat)
         e = self.estado[chat]
         if paso == "fecha":
+            if valor == "otra":
+                return [{"texto": t("Escribe la fecha, por ejemplo <code>15/09</code> o <code>15/09/2025</code>."),
+                         "botones": self._botones_fecha()}]
             e["datos"]["fecha"] = hoy() - timedelta(days=int(valor))
         elif paso == "descripcion" and valor == "-":
             e["datos"]["descripcion"] = ""

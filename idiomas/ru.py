@@ -85,9 +85,12 @@ TEXTOS = {
     "Hoy %s": "Сегодня %s",
     "Ayer": "Вчера",
     "Anteayer": "Позавчера",
+    "📅 Otra fecha": "📅 Другая дата",
     "hoy (%s)": "сегодня (%s)",
     "ayer (%s)": "вчера (%s)",
     "\n<i>O escribe la fecha: 15/09</i>": "\n<i>Или напишите дату: 15/09</i>",
+    "Escribe la fecha, por ejemplo <code>15/09</code> o <code>15/09/2025</code>.":
+        "Напишите дату, например <code>15/09</code> или <code>15/09/2025</code>.",
 
     # respuestas del formulario
     "Cancelado. No se guardó nada.": "Отменено. Ничего не сохранено.",
